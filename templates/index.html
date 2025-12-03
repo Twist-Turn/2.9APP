@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+{% block title %}Crop Yield & Growth Forecasting{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Field & Management Inputs</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Region</label>
+            <select name="region" class="form-select">
+              {% for r in regions %}
+                <option value="{{ r }}">{{ r }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Crop</label>
+            <select name="crop" class="form-select">
+              {% for c in crops %}
+                <option value="{{ c }}">{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Planting date</label>
+            <input type="date" name="planting_date" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Farm size (ha)</label>
+            <input type="number" step="0.1" name="farm_size_ha" class="form-control" value="5.0" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Irrigation level</label>
+            <select name="irrigation_level" class="form-select">
+              {% for val, label in irrigation_levels %}
+                <option value="{{ val }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nitrogen level</label>
+            <select name="nitrogen_level" class="form-select">
+              {% for val, label in nitrogen_levels %}
+                <option value="{{ val }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Seed type</label>
+            <select name="seed_type" class="form-select">
+              {% for val, label in seed_types %}
+                <option value="{{ val }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Local cultivation notes (optional)</label>
+            <textarea
+              name="notes"
+              rows="4"
+              class="form-control"
+              placeholder="e.g. delayed planting, reduced fertilizer, pest issues, etc."
+            ></textarea>
+          </div>
+          <div class="d-grid">
+            <button class="btn btn-primary" type="submit">
+              Run Yield & Growth Forecast
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Feature 9 – Crop Yield & Growth Forecasting</div>
+      <div class="card-body">
+        <p>
+          This module approximates a multimodal crop yield forecasting stack using synthetic data and models.
+          It does <strong>not</strong> use any GPT API – all outputs are from the trained model and rule-based logic.
+        </p>
+        <ul>
+          <li>NDVI-based growth curve and stage estimation.</li>
+          <li>Zone-specific yield predictions per field (t/ha).</li>
+          <li>Deviation analysis versus typical historical yields.</li>
+          <li>Uncertainty quantification via ensemble statistics.</li>
+          <li>RL-style advisor suggesting management strategies.</li>
+        </ul>
+        <p class="text-muted mb-0">
+          Replace the synthetic generators and RandomForest model with your Sentinel-2/MODIS/Copernicus/EuroCropsML
+          pipelines and deep models while keeping the Flask UI and data contracts.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

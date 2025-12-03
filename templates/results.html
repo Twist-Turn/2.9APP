@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+{% block title %}Yield & Growth Forecast Results{% endblock %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-md-12">
+    <a href="{{ url_for('index') }}" class="btn btn-link">&larr; Back to inputs</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Field Summary</div>
+      <div class="card-body small">
+        <p class="mb-1"><strong>Region:</strong> {{ ctx.region }}</p>
+        <p class="mb-1"><strong>Crop:</strong> {{ ctx.crop }}</p>
+        <p class="mb-1"><strong>Farm size:</strong> {{ ctx.farm_size_ha }} ha</p>
+        <p class="mb-1"><strong>Irrigation:</strong> {{ ctx.irrigation_level }}</p>
+        <p class="mb-1"><strong>Nitrogen:</strong> {{ ctx.nitrogen_level }}</p>
+        <p class="mb-1"><strong>Seed type:</strong> {{ ctx.seed_type }}</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Key Metrics</div>
+      <div class="card-body">
+        <div class="metric-pill">
+          <span class="label">Mean yield (t/ha)</span>
+          <span class="value">{{ metrics.mean_yield }}</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">Typical yield (t/ha)</span>
+          <span class="value">{{ metrics.typical_yield }}</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">Deviation (%)</span>
+          <span class="value">{{ metrics.deviation_pct }}</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">Uncertainty level</span>
+          <span class="value">{{ metrics.uncertainty_level }}</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">Current growth stage</span>
+          <span class="value">{{ metrics.current_stage }}</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">Alert level</span>
+          <span class="value">{{ metrics.alert_level }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">RL-style Recommendation</div>
+      <div class="card-body small">
+        <p class="mb-1"><strong>Deviation from typical:</strong> {{ rl_rec.deviation | round(2) }} t/ha</p>
+        <p class="mb-0">{{ rl_rec.text }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Yield & Growth Dashboard</div>
+      <div class="card-body text-center">
+        <img
+          src="{{ url_for('static', filename=image_path) }}"
+          class="img-fluid rounded border"
+          alt="Crop yield & growth dashboard"
+        />
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Deterministic Narrative (No GPT)</div>
+      <div class="card-body small">
+        <p class="mb-0">{{ insight_text }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
